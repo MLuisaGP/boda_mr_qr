@@ -1010,7 +1010,7 @@
       return;
     }
     // Generar código QR nítido de alta resolución
-    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&data=${encodeURIComponent(configuredQrUrl)}&color=4A5842&bgcolor=FAF7F2&margin=1`;
+    const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=600x600&data=${encodeURIComponent(configuredQrUrl)}&color=1F1D1B&bgcolor=FAF8F5&margin=1`;
     if (qrImg.src !== qrApiUrl) {
       if (btnPrintCard) btnPrintCard.disabled = true;
       if (help) help.textContent = 'Generando el QR...';

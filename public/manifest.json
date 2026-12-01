@@ -7,8 +7,8 @@
   "display": "fullscreen",
   "display_override": ["fullscreen", "standalone"],
   "orientation": "portrait-primary",
-  "background_color": "#FAF7F2",
-  "theme_color": "#4A5842",
+  "background_color": "#FAF8F5",
+  "theme_color": "#1F1D1B",
   "lang": "es-MX",
   "categories": ["photo", "lifestyle", "social"],
   "icons": [

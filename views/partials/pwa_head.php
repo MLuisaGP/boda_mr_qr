@@ -5,7 +5,7 @@
  */
 $pageTitle = $pageTitle ?? 'Boda Michelle & René · 19 de Diciembre 2026';
 $pageDesc = $pageDesc ?? 'Celebra con nosotros la boda de Michelle y René. Comparte tus fotos, videos y firma nuestro libro de recuerdos.';
-$themeColor = $themeColor ?? '#4A5842';
+$themeColor = $themeColor ?? '#1F1D1B';
 ?>
   <meta charset="UTF-8">
 <?php if (($activePage ?? '') === 'home'): ?>
@@ -45,4 +45,4 @@ $guestbookFontsUrl = 'https://fonts.googleapis.com/css2?family=Ballet&family=Lav
   <link rel="preload" as="style" href="<?= $guestbookFontsUrl ?>" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="<?= $guestbookFontsUrl ?>"></noscript>
 <?php endif; ?>
-  <link rel="stylesheet" href="/assets/css/app.css?v=71">
+  <link rel="stylesheet" href="/assets/css/app.css?v=72">

@@ -10,15 +10,23 @@
 }
 
 :root {
-  --pdf-ivory: #FAF7F2;
-  --pdf-olive: #4A5842;
-  --pdf-olive-dark: #2D3A27;
-  --pdf-olive-deep: #161E13;
-  --pdf-gold: #C9A050;
-  --pdf-gold-light: #F4E2B7;
-  --pdf-gold-dark: #8F6B28;
-  --pdf-text: #1F281B;
-  --pdf-text-secondary: #53614E;
+  --bg-primary: #FAF8F5;
+  --bg-surface: #F1ECE4;
+  --text-primary: #1F1D1B;
+  --text-secondary: #6E665E;
+  --accent-gold: #B8935A;
+  --accent-gold-hover: #9A7742;
+  --border-subtle: #E2D9CC;
+
+  --pdf-ivory: var(--bg-primary);
+  --pdf-olive: #2E2A27;
+  --pdf-olive-dark: var(--text-primary);
+  --pdf-olive-deep: #171513;
+  --pdf-gold: var(--accent-gold);
+  --pdf-gold-light: var(--border-subtle);
+  --pdf-gold-dark: var(--accent-gold-hover);
+  --pdf-text: var(--text-primary);
+  --pdf-text-secondary: var(--text-secondary);
   --pdf-font-serif: 'Cormorant Garamond', Georgia, serif;
   --pdf-font-sans: 'Plus Jakarta Sans', 'Montserrat', system-ui, -apple-system, sans-serif;
   --pdf-font-script: 'Corinthia', 'Alex Brush', cursive;
@@ -32,7 +40,7 @@
 
 html, body {
   min-height: 100%;
-  background: #ECE7DE;
+  background: #F1ECE4;
   color: var(--pdf-text);
   font-family: var(--pdf-font-sans);
   -webkit-font-smoothing: antialiased;
@@ -47,11 +55,11 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(250, 247, 242, 0.96);
+  background: rgba(250, 248, 245, 0.96);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(201, 160, 80, 0.32);
-  box-shadow: 0 4px 20px rgba(31, 40, 27, 0.08);
+  border-bottom: 1px solid rgba(184, 147, 90, 0.32);
+  box-shadow: 0 4px 20px rgba(31, 29, 27, 0.08);
   padding: 12px 20px;
 }
 
@@ -104,8 +112,8 @@ html, body {
   min-height: 38px;
   padding: 6px 12px;
   border-radius: 10px;
-  border: 1px solid rgba(74, 88, 66, 0.28);
-  background: #FFFDF9;
+  border: 1px solid rgba(31, 29, 27, 0.28);
+  background: #FAF8F5;
   color: var(--pdf-olive-dark);
   font: inherit;
   font-size: 0.78rem;
@@ -132,19 +140,19 @@ html, body {
 
 .pdf-btn-outline {
   background: transparent;
-  border-color: rgba(74, 88, 66, 0.3);
+  border-color: rgba(31, 29, 27, 0.3);
   color: var(--pdf-olive);
 }
 
 .pdf-btn-outline:hover {
-  background: rgba(74, 88, 66, 0.08);
+  background: rgba(31, 29, 27, 0.08);
   border-color: var(--pdf-olive);
 }
 
 .pdf-btn-primary {
   background: var(--pdf-olive);
   color: var(--pdf-ivory);
-  box-shadow: 0 4px 12px rgba(74, 88, 66, 0.22);
+  box-shadow: 0 4px 12px rgba(31, 29, 27, 0.22);
 }
 
 .pdf-btn-primary:hover {
@@ -160,7 +168,7 @@ html, body {
   max-width: 960px;
   margin: 8px auto 0;
   padding-top: 8px;
-  border-top: 1px solid rgba(201, 160, 80, 0.2);
+  border-top: 1px solid rgba(184, 147, 90, 0.2);
   font-size: 0.74rem;
   color: var(--pdf-text-secondary);
 }
@@ -185,9 +193,9 @@ html, body {
   width: 215.9mm;
   height: 279.4mm;
   overflow: hidden;
-  box-shadow: 0 18px 46px rgba(22, 30, 19, 0.24), 0 4px 14px rgba(22, 30, 19, 0.12);
+  box-shadow: 0 18px 46px rgba(31, 29, 27, 0.24), 0 4px 14px rgba(31, 29, 27, 0.12);
   border-radius: 3px;
-  background: #FFFDF8;
+  background: #FAF8F5;
   flex-shrink: 0;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
@@ -197,7 +205,7 @@ html, body {
    HOJA 1: PORTADA DEL LIBRO DE HONOR (IGUAL AL LIBRO CERRADO)
    ===================================================================== */
 .pdf-sheet-cover {
-  background: linear-gradient(145deg, #32402B 0%, #1F291B 58%, #161E13 100%);
+  background: linear-gradient(145deg, #2B2724 0%, #1F1D1B 58%, #171513 100%);
   padding: 14mm 14mm 14mm 20mm;
   display: flex;
   flex-direction: column;
@@ -219,7 +227,7 @@ html, body {
   right: 22mm;
   width: 11mm;
   height: 24mm;
-  background: linear-gradient(135deg, #DFBA73 0%, #C9A050 50%, #9C742D 100%);
+  background: linear-gradient(135deg, #CFAF7A 0%, #B8935A 50%, #9A7742 100%);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
   z-index: 4;
 }
@@ -303,7 +311,7 @@ html, body {
   font-size: 42pt;
   font-weight: 500;
   line-height: 1.08;
-  color: #FAF7F2;
+  color: #FAF8F5;
   letter-spacing: 0.02em;
   margin-top: 4px;
 }
@@ -361,7 +369,7 @@ html, body {
    CONTRAPORTADA DEL LIBRO DE HONOR
    ===================================================================== */
 .pdf-sheet-backcover {
-  background: linear-gradient(215deg, #32402B 0%, #1F291B 58%, #161E13 100%);
+  background: linear-gradient(215deg, #2B2724 0%, #1F1D1B 58%, #171513 100%);
   padding: 14mm 20mm 14mm 14mm;
   display: flex;
   flex-direction: column;
@@ -419,7 +427,7 @@ html, body {
   font-style: italic;
   font-size: 18pt;
   line-height: 1.62;
-  color: #FAF7F2;
+  color: #FAF8F5;
   font-weight: 400;
 }
 
@@ -483,7 +491,7 @@ html, body {
   display: flex;
   flex-direction: column;
   padding: 15mm 17mm 13mm 23mm;
-  background-color: #FFFDF8;
+  background-color: #FAF8F5;
   border: none;
   border-radius: 0;
   box-shadow: none;
@@ -619,7 +627,7 @@ html, body {
   font-family: 'Lavishly Yours', cursive;
   font-size: 18pt;
   line-height: 36px;
-  color: #4A5842;
+  color: #2E2A27;
 }
 
 /* 3. Tangerine — Caligrafía nupcial clásica estilizada */

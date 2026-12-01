@@ -60,7 +60,7 @@ $fontsSignaturesUrl = !empty($neededSigFamilies)
   <?php if ($fontsSignaturesUrl !== ''): ?>
   <link rel="stylesheet" href="<?= htmlspecialchars($fontsSignaturesUrl, ENT_QUOTES, 'UTF-8') ?>">
   <?php endif; ?>
-  <link rel="stylesheet" href="/assets/css/guestbook-pdf.css?v=7">
+  <link rel="stylesheet" href="/assets/css/guestbook-pdf.css?v=8">
 </head>
 <body>
   <!-- Barra de controles solo visible en pantalla -->

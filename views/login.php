@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#FAF7F2">
+  <meta name="theme-color" content="#FAF8F5">
   <title>Acceso al panel ? Michelle &amp; Ren&#233;</title>
-  <link rel="stylesheet" href="/assets/css/admin.css?v=7">
+  <link rel="stylesheet" href="/assets/css/admin.css?v=24">
   <link rel="icon" type="image/svg+xml" href="/assets/img/m&amp;r.svg">
 </head>
 <body class="admin-dashboard admin-login-page">

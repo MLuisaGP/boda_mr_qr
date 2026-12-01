@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Galería de Fotos · Boda Michelle & René';
 $pageDesc = 'Explora todas las fotografías y videos capturados en vivo durante la boda de Michelle y René.';
-$themeColor = '#FAF7F2';
+$themeColor = '#FAF8F5';
 $activePage = 'gallery';
 $navTransparent = false;
 $uploadsClosed = !empty($uploadsClosed);

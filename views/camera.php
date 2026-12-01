@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Cámara y Recuerdos · Boda Michelle & René';
 $pageDesc = 'Toma fotos, graba videos en vivo o elige tus mejores recuerdos de la boda de Michelle y René.';
-$themeColor = '#FAF7F2';
+$themeColor = '#FAF8F5';
 $activePage = 'camera';
 $navTransparent = false;
 $uploadsClosed = !empty($uploadsClosed);

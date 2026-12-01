@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Libro de Firmas · Boda Michelle & René';
 $pageDesc = 'Firma el libro de honor digital de la boda de Michelle y René y lee los buenos deseos de los invitados.';
-$themeColor = '#FAF7F2';
+$themeColor = '#FAF8F5';
 $activePage = 'guestbook';
 $navTransparent = false;
 ?>
@@ -78,33 +78,33 @@ $navTransparent = false;
             <svg class="book-signing-svg" viewBox="0 0 280 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <defs>
                 <linearGradient id="penBodyGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#3E5035" />
-                  <stop offset="55%" stop-color="#222E1C" />
-                  <stop offset="100%" stop-color="#141C11" />
+                  <stop offset="0%" stop-color="#4A453F" />
+                  <stop offset="55%" stop-color="#292623" />
+                  <stop offset="100%" stop-color="#1F1D1B" />
                 </linearGradient>
                 <linearGradient id="penGoldGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#F6E5BE" />
-                  <stop offset="50%" stop-color="#C9A050" />
-                  <stop offset="100%" stop-color="#8F6B28" />
+                  <stop offset="0%" stop-color="#E2D9CC" />
+                  <stop offset="50%" stop-color="#B8935A" />
+                  <stop offset="100%" stop-color="#9A7742" />
                 </linearGradient>
               </defs>
 
               <!-- Línea guía de firma -->
-              <line x1="22" y1="88" x2="258" y2="88" stroke="rgba(201, 160, 80, 0.36)" stroke-width="1" stroke-dasharray="3 4" />
+              <line x1="22" y1="88" x2="258" y2="88" stroke="rgba(184, 147, 90, 0.4)" stroke-width="1" stroke-dasharray="3 4" />
 
               <!-- Trazo caligráfico de tinta -->
               <path
                 id="bookSigningPath"
                 class="book-signing-ink-path"
                 d="M 28 80 C 36 42, 56 26, 62 46 C 67 62, 48 82, 64 76 C 78 70, 92 40, 102 52 C 110 62, 96 78, 114 72 C 128 67, 138 46, 148 56 C 156 64, 146 78, 166 71 C 180 66, 192 46, 202 58 C 210 67, 204 78, 224 73 C 238 70, 248 64, 254 68"
-                stroke="#2D3A27"
+                stroke="#1F1D1B"
                 stroke-width="2.6"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
 
               <!-- Destello sutil en la punta de tinta -->
-              <circle id="bookSigningInkDot" cx="28" cy="80" r="2.6" fill="#C9A050" opacity="0.85" />
+              <circle id="bookSigningInkDot" cx="28" cy="80" r="2.6" fill="#B8935A" opacity="0.85" />
 
               <!-- Pluma estilográfica (su punta exacta está en 0,0) -->
               <g id="bookSigningPen" transform="translate(28 80)">
