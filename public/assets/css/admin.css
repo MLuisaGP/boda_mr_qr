@@ -453,17 +453,12 @@ body {
   pointer-events: none;
 }
 
-.qr-card-camera {
-  color: #2E2A27;
-  margin-bottom: 12px;
-  line-height: 0;
-}
-
 .qr-card-couple {
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-top: 40px;
   margin-bottom: 22px;
 }
 

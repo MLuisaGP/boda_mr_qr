@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Panel de Administración · Boda Michelle & René</title>
   
-  <link rel="stylesheet" href="/assets/css/admin.css?v=40">
+  <link rel="stylesheet" href="/assets/css/admin.css?v=41">
   <link rel="icon" type="image/svg+xml" href="/assets/img/m&amp;r.svg">
 </head>
 <body class="admin-dashboard">
@@ -161,16 +161,6 @@
 
       <!-- Tarjeta Imprimible de Mesa -->
       <div class="qr-printable-card">
-        <div class="qr-card-camera" aria-hidden="true">
-          <svg width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5.5 7.5H12.4L14.5 3.5H25.5L27.6 7.5H34.5C36.433 7.5 38 9.067 38 11V22.5C38 24.433 36.433 26 34.5 26H5.5C3.567 26 2 24.433 2 22.5V11C2 9.067 3.567 7.5 5.5 7.5Z" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M8 7.5V6.2C8 5.8134 8.3134 5.5 8.7 5.5H10.3C10.6866 5.5 11 5.8134 11 6.2V7.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-            <circle cx="20" cy="16.8" r="5.6" stroke="currentColor" stroke-width="1.15"/>
-            <circle cx="20" cy="16.8" r="3.1" stroke="#B8935A" stroke-width="1"/>
-            <circle cx="32.2" cy="11.2" r="0.9" fill="#B8935A"/>
-          </svg>
-        </div>
-
         <div class="qr-card-couple">
           <h2 class="qr-card-names">Michelle <span class="admin-brand-amp">&amp;</span> Ren&#233;</h2>
           <div class="qr-card-date">19.12.2026</div>
