@@ -16,9 +16,9 @@ use Throwable;
 class Media {
     public const MAX_BYTES = 2097152; // Legacy fallback (2 MB)
     public const MAX_IMAGE_BYTES = 5242880; // 5 MB para WebP/JPEG optimizado (1920px q=0.8)
-    public const MAX_THUMB_BYTES = 1048576; // 1 MB para thumbnail (400px q=0.7)
-    public const MAX_VIDEO_BYTES = 31457280; // 30 MB máximo por video
-    public const MAX_VIDEO_DURATION = 20.5; // 20 segundos (+0.5s tolerancia de contenedor móvil)
+    public const MAX_THUMB_BYTES = 1572864; // 1.5 MB para thumbnail/portada nítida (hasta 720px)
+    public const MAX_VIDEO_BYTES = 209715200; // 200 MB máximo por video (soporta 1080p 60fps y 4K 30fps)
+    public const MAX_VIDEO_DURATION = 60.5; // 60 segundos (+0.5s tolerancia de contenedor móvil)
     public const UPLOAD_DEADLINE_LOCAL = '2026-12-21 23:59:59';
     public const DEFAULT_TIMEZONE = 'America/Mexico_City';
     public const UPLOAD_CLOSED_MESSAGE = 'El periodo para subir fotos y videos cerró el 21 de diciembre de 2026. ¡Gracias por compartir tus recuerdos!';

@@ -28,7 +28,7 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
         <span class="section-tag">Álbum en Vivo</span>
         <h1 class="camera-hub-title">Comparte tus Momentos</h1>
         <p class="camera-hub-desc">
-          Toma varias fotos o videos, elige tus favoritos y publícalos al instante (hasta 24 recuerdos, máx. 4 videos de 20 s), o sube directo desde tu galería. Disponible hasta el <?= htmlspecialchars($uploadDeadlineLabel, ENT_QUOTES, 'UTF-8') ?>.
+          Toma todas las fotos y videos que quieras, elige tus favoritos y publícalos al instante, o sube directo desde tu galería. Disponible hasta el <?= htmlspecialchars($uploadDeadlineLabel, ENT_QUOTES, 'UTF-8') ?>.
         </p>
 
       </header>
@@ -47,28 +47,28 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
 
       <!-- LAS 3 OPCIONES PRINCIPALES DE CAPTURA (GUARDAN EN ESPERA EN CACHÉ LOCAL) -->
       <div class="camera-options-grid" id="cameraOptionsGrid" style="<?= $uploadsClosed ? 'display:none;' : '' ?>">
-        <!-- Opción 1: Tomar Fotos (Abre cámara nativa del teléfono) -->
+        <!-- Opción 1: Tomar Fotos (Abre cámara en vivo multi-foto sin Retake) -->
         <button type="button" class="camera-option-card option-photo" id="btnLivePhotoCamera"<?= $uploadsClosed ? ' disabled' : '' ?>>
           <div class="option-icon-wrap">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
           </div>
           <div class="option-body">
-            <h3>Tomar Foto</h3>
-            <p>Usa la cámara de tu teléfono y elige cuáles publicar.</p>
+            <h3>Tomar Fotos</h3>
+            <p>Dispara varias fotos seguidas sin pausas y elige cuáles publicar.</p>
           </div>
-          <span class="option-pill">Cámara</span>
+          <span class="option-pill">Multi-foto</span>
         </button>
 
-        <!-- Opción 2: Tomar Video (Abre cámara nativa de video del teléfono) -->
+        <!-- Opción 2: Tomar Video (Abre cámara en vivo de video multi-clip) -->
         <button type="button" class="camera-option-card option-video" id="btnLiveVideoCamera"<?= $uploadsClosed ? ' disabled' : '' ?>>
           <div class="option-icon-wrap">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
           </div>
           <div class="option-body">
             <h3>Tomar Video</h3>
-            <p>Graba con la cámara de tu teléfono (máx. 20 s) y elige cuáles publicar.</p>
+            <p>Graba varios clips en alta calidad (hasta 60 s) y elige cuáles publicar.</p>
           </div>
-          <span class="option-pill">Hasta 20s</span>
+          <span class="option-pill">HD · Hasta 60s</span>
         </button>
 
         <!-- Opción 3: Subir de Galería (Selección múltiple y publicación inmediata) -->
@@ -116,7 +116,7 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
         <!-- Barra de Selección y Botón Publicar -->
         <div class="standby-toolbar" id="standbyToolbar" style="display:none;">
           <div class="standby-selection-info">
-            <span class="standby-sel-counter" id="standbySelectionSummary">0 seleccionados · 0/4 videos</span>
+            <span class="standby-sel-counter" id="standbySelectionSummary">0 seleccionados</span>
             <div class="standby-quick-actions">
               <button type="button" class="btn-standby-ghost" id="btnStandbyAutoSelect">Auto-elegir</button>
               <button type="button" class="btn-standby-ghost" id="btnStandbyDeselectAll">Desmarcar</button>
@@ -143,13 +143,9 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
         </div>
 
           <div class="camera-quota-meter">
-            <div class="camera-quota-bar">
-              <div class="camera-quota-fill" id="quotaProgressFill" style="width: 0%;"></div>
-              <div class="camera-quota-fill-selected" id="quotaSelectedFill" style="left: 0%; width: 0%;"></div>
-            </div>
             <div class="camera-quota-numbers">
-              <span id="guestQuotaText">0 de 24 publicados · 0/4 videos</span>
-              <span id="guestQuotaRemaining">Te quedan 24 (máx. 4 videos)</span>
+              <span id="guestQuotaText">0 recuerdos publicados</span>
+              <span id="guestQuotaRemaining">Fotos y videos sin límite</span>
             </div>
           </div>
       </section>
@@ -171,6 +167,12 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
           <!-- Renderizado dinámico por app.js -->
         </div>
 
+        <div class="gallery-pagination-footer" id="myUploadsPaginationFooter" style="display:none; margin-top:16px;">
+          <button type="button" id="btnLoadMoreMyUploads" class="btn-gallery-action btn-gallery-load-more">
+            Cargar más recuerdos
+          </button>
+        </div>
+
         <div class="my-uploads-empty" id="myUploadsEmpty" style="display:none;">
           <div class="my-uploads-empty-icon">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -181,6 +183,122 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
       </section>
     </section>
   </main>
+
+  <!-- VISOR DE CÁMARA EN VIVO FULLSCREEN (MULTI-CAPTURA SIN RETAKE) -->
+  <div class="live-camera-modal" id="liveCameraModal" role="dialog" aria-modal="true" aria-label="Cámara de la boda">
+    <!-- Barra Superior de la Cámara -->
+    <div class="live-cam-topbar">
+      <div class="live-cam-mode-pill" id="liveCamModePill">
+        <span class="camera-live-dot"></span>
+        <span id="liveCamModeText">Cámara de Fotos</span>
+      </div>
+
+      <div class="live-cam-top-right">
+        <span class="live-cam-quota-chip" id="liveCamQuotaChip">En espera: 0</span>
+        <button type="button" class="live-cam-icon-btn" id="btnCameraTorch" style="display:none;" title="Activar o desactivar flash" aria-label="Flash" aria-pressed="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </button>
+        <button type="button" class="live-cam-icon-btn" id="btnCameraFlip" title="Cambiar cámara (Frontal / Trasera)" aria-label="Cambiar cámara">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 10c0-4.418-3.582-8-8-8s-8 3.582-8 8c0 1.954.703 3.743 1.87 5.13L4 17h6v-6L8.43 12.57C7.54 11.66 7 10.4 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.4-.54 2.66-1.43 3.57L14 11v6h6l-1.87-1.87C19.297 13.743 20 11.954 20 10z"></path></svg>
+        </button>
+        <button type="button" class="live-cam-icon-btn" id="btnCameraClose" title="Cerrar cámara" aria-label="Cerrar cámara">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Visor en Vivo -->
+    <div class="live-cam-viewport" id="liveCamViewport">
+      <video id="cameraVideo" playsinline webkit-playsinline autoplay muted></video>
+      <canvas id="cameraCanvas" style="display:none;"></canvas>
+      <div class="camera-flash" id="cameraFlash"></div>
+      <div class="camera-focus-ring" id="cameraFocusRing" aria-hidden="true"></div>
+
+      <!-- Control de Zoom (solo si la cámara del dispositivo lo soporta) -->
+      <div class="live-cam-zoom-bar" id="liveCamZoomBar" style="display:none;" role="group" aria-label="Zoom de cámara"></div>
+
+      <!-- Indicador REC (Modo Video) -->
+      <div class="camera-rec-badge" id="cameraRecBadge" style="display:none;">
+        <span class="rec-dot"></span>
+        <span id="cameraRecTimer">00:00</span>
+        <span class="rec-limit-label" id="cameraRecLimitLabel">/ 01:00</span>
+      </div>
+
+      <!-- Estado de Permiso / Solicitud de Cámara -->
+      <div class="live-cam-permission" id="cameraPermissionOverlay" style="display:none;">
+        <div class="live-cam-perm-card">
+          <button type="button" class="live-cam-perm-close" id="btnCameraPermClose" title="Cerrar" aria-label="Cerrar"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+          <div class="live-cam-perm-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </div>
+          <h3 id="cameraPermTitle">Permiso de Cámara Necesario</h3>
+          <p id="cameraPermMessage">
+            Autoriza el acceso a la cámara (y micrófono para video) en tu teléfono para tomar varias fotos y videos seguidos sin pausas.
+          </p>
+          <div class="live-cam-perm-actions">
+            <button type="button" class="btn btn-primary" id="btnRetryCameraPermission">
+              Permitir y Abrir Cámara
+            </button>
+            <button type="button" class="btn btn-outline-light" id="btnNativeCameraFallback">
+              Abrir Cámara del Teléfono
+            </button>
+            <button type="button" class="live-cam-perm-dismiss" id="btnCameraPermCancel">
+              Cerrar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vista Previa Rápida de un Elemento de la Cola -->
+      <div class="live-cam-item-preview" id="cameraItemPreview" style="display:none;">
+        <img id="cameraItemPreviewImg" src="" alt="Vista previa" style="display:none;" />
+        <video id="cameraItemPreviewVideo" playsinline controls style="display:none;"></video>
+        <div class="live-cam-preview-actions">
+          <button type="button" class="btn btn-outline" id="btnPreviewClose">Seguir capturando</button>
+          <button type="button" class="btn btn-danger-soft" id="btnPreviewRemove">Eliminar este</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Inferior: Cola Multi-Captura + Disparador + Ver Carrete -->
+    <div class="live-cam-bottom">
+      <!-- Carrete de Capturas Múltiples de la Sesión -->
+      <div class="live-cam-tray-wrap" id="cameraCaptureTrayWrap" style="display:none;">
+        <div class="live-cam-tray" id="cameraCaptureTray"></div>
+      </div>
+
+      <!-- Selector rápido Foto / Video sin cerrar la cámara -->
+      <div class="live-cam-mode-switch" id="liveCamModeSwitch" role="tablist" aria-label="Cambiar entre foto y video">
+        <button type="button" class="live-cam-mode-tab is-active" id="btnCamModePhoto" data-cam-mode="photo" role="tab" aria-selected="true">Foto</button>
+        <button type="button" class="live-cam-mode-tab" id="btnCamModeVideo" data-cam-mode="video" role="tab" aria-selected="false">Video</button>
+      </div>
+
+      <div class="live-cam-controls-row">
+        <div class="live-cam-left-slot">
+          <span class="live-cam-hint" id="liveCamHint">Toma todas las fotos que quieras</span>
+        </div>
+
+        <!-- Botón Disparador Foto / Grabar Video -->
+        <div class="live-cam-center-slot">
+          <button type="button" class="camera-shutter-btn" id="btnCameraShutter" aria-label="Tomar foto">
+            <span class="shutter-inner"></span>
+          </button>
+
+          <button type="button" class="camera-record-btn" id="btnCameraRecord" style="display:none;" aria-label="Grabar o detener video">
+            <span class="record-inner"></span>
+          </button>
+        </div>
+
+        <!-- Botón Terminar y Elegir Mejores -->
+        <div class="live-cam-right-slot">
+          <button type="button" class="live-cam-upload-btn" id="btnUploadCapturedBatch" style="display:none;">
+            <span>Listo</span>
+            <span class="upload-batch-badge" id="uploadBatchCount">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL DE SELECCIÓN POST-CAPTURA (ELEGIR QUÉ PUBLICAR O GUARDAR EN TEMPORALES) -->
   <div class="capture-review-modal" id="captureReviewModal" role="dialog" aria-modal="true" aria-labelledby="captureReviewTitle">
@@ -234,6 +352,6 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
 
   <script src="/assets/js/vendor/browser-image-compression.js?v=2.0.2"></script>
   <script src="/assets/js/media-download.js?v=1"></script>
-  <script src="/assets/js/app.js?v=57"></script>
+  <script src="/assets/js/app.js?v=60"></script>
 </body>
 </html>

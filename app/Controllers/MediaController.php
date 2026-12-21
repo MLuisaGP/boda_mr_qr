@@ -2,9 +2,9 @@
 /**
  * MediaController: Subida directa a Cloudflare R2 (Presigned PUT URLs), listado y eliminación.
  * Reglas:
- *  - Hasta 24 recuerdos por invitado en total, con un máximo de 4 videos.
+ *  - Fotos y videos sin límite de cantidad por invitado.
  *  - Imágenes optimizadas en frontend: principal WebP (o JPEG en iOS Safari) <= 1920px q=0.8 + thumb <= 400px q=0.7.
- *  - Videos validados en frontend y backend: <= 30 MB, <= 20 segundos + portada WebP (o JPEG en iOS Safari) extraída del 1er fotograma.
+ *  - Videos de alta calidad validados en frontend y backend: <= 200 MB, <= 60 segundos + portada WebP (o JPEG en iOS Safari) de hasta 720px extraída del 1er fotograma.
  */
 
 declare(strict_types=1);
@@ -157,7 +157,7 @@ class MediaController extends Controller {
         }
 
         if ($thumbSize > Media::MAX_THUMB_BYTES) {
-            Response::error('La miniatura supera el límite máximo permitido de 1 MB.', 422);
+            Response::error('La miniatura supera el límite máximo permitido de 1.5 MB.', 422);
         }
 
         if ($mediaType === 'image') {
@@ -173,45 +173,23 @@ class MediaController extends Controller {
                 Response::error('Formato de video no permitido. Solo se aceptan MP4, MOV o WEBM.', 422);
             }
             if ($fileSize > Media::MAX_VIDEO_BYTES) {
-                Response::error('El video supera el tamaño máximo permitido de 30 MB.', 422, [
+                $maxVideoMb = (int) round(Media::MAX_VIDEO_BYTES / 1048576);
+                Response::error("El video supera el tamaño máximo permitido de {$maxVideoMb} MB.", 422, [
                     'max_allowed_bytes' => Media::MAX_VIDEO_BYTES,
                     'received_bytes' => $fileSize,
                 ]);
             }
             if ($duration === null || $duration <= 0 || $duration > Media::MAX_VIDEO_DURATION) {
-                Response::error('El video no puede durar más de 20 segundos.', 422, [
-                    'max_duration_sec' => 20,
+                $maxVideoSec = (int) floor(Media::MAX_VIDEO_DURATION);
+                Response::error("El video no puede durar más de {$maxVideoSec} segundos.", 422, [
+                    'max_duration_sec' => $maxVideoSec,
                     'received_duration' => $duration,
                 ]);
             }
             $mainExt = self::ALLOWED_VIDEO_MIMES[$mimeType];
         }
 
-        // Validación de cupo por invitado: máximo 24 totales y máximo 4 videos
         $uploaderId = $guest ? (int) $guest['id'] : 0;
-        if ($guest && !$admin) {
-            $currentCount = Guest::getItemCount($uploaderId);
-            if ($currentCount >= Guest::MAX_ITEMS) {
-                Response::error('Has alcanzado el límite de ' . Guest::MAX_ITEMS . ' recuerdos multimedia.', 403, [
-                    'current_count' => $currentCount,
-                    'max_items' => Guest::MAX_ITEMS,
-                ]);
-            }
-
-            if ($mediaType === 'video') {
-                $currentVideos = Guest::getVideoCount($uploaderId);
-                if ($currentVideos >= Guest::MAX_VIDEOS) {
-                    Response::error(
-                        'Has alcanzado el máximo de ' . Guest::MAX_VIDEOS . ' videos por invitado. ¡Aún puedes seguir subiendo fotos hasta completar tus ' . Guest::MAX_ITEMS . ' recuerdos!',
-                        403,
-                        [
-                            'current_videos' => $currentVideos,
-                            'max_videos' => Guest::MAX_VIDEOS,
-                        ]
-                    );
-                }
-            }
-        }
 
         $thumbExt = self::ALLOWED_THUMB_MIMES[$thumbMimeType];
         $uploaderName = $guest ? (string) $guest['name'] : (string) ($admin['full_name'] ?? 'Novios');
@@ -219,8 +197,8 @@ class MediaController extends Controller {
         $cacheControl = 'public, max-age=31536000, immutable';
 
         try {
-            $mainPresignedUrl = R2StorageService::createPresignedPutUrl($keys['main_key'], $mimeType, $fileSize, 600);
-            $thumbPresignedUrl = R2StorageService::createPresignedPutUrl($keys['thumb_key'], $thumbMimeType, $thumbSize, 600);
+            $mainPresignedUrl = R2StorageService::createPresignedPutUrl($keys['main_key'], $mimeType, $fileSize, 900);
+            $thumbPresignedUrl = R2StorageService::createPresignedPutUrl($keys['thumb_key'], $thumbMimeType, $thumbSize, 900);
 
             $uploadToken = R2StorageService::signUploadToken([
                 'guest_id' => $uploaderId,
@@ -234,7 +212,7 @@ class MediaController extends Controller {
                 'original_name' => mb_substr($originalName, 0, 250),
                 'main_key' => $keys['main_key'],
                 'thumb_key' => $keys['thumb_key'],
-            ]);
+            ], 1200);
         } catch (Throwable $e) {
             error_log('R2 Presign Error: ' . $e->getMessage());
             Response::error('No fue posible preparar la subida a la nube. Intenta de nuevo.', 500);
@@ -297,19 +275,6 @@ class MediaController extends Controller {
         if (Media::isUploadClosed()) {
             $cleanupR2();
             Response::error(Media::UPLOAD_CLOSED_MESSAGE, 403, Media::getUploadDeadlineInfo());
-        }
-
-        // Revalidar cupo antes de persistir (protección contra subidas concurrentes)
-        if ($guest && !$admin) {
-            $currentCount = Guest::getItemCount($uploaderId);
-            if ($currentCount >= Guest::MAX_ITEMS) {
-                $cleanupR2();
-                Response::error('Has alcanzado el límite de ' . Guest::MAX_ITEMS . ' recuerdos multimedia.', 403);
-            }
-            if ($mediaType === 'video' && Guest::getVideoCount($uploaderId) >= Guest::MAX_VIDEOS) {
-                $cleanupR2();
-                Response::error('Has alcanzado el máximo de ' . Guest::MAX_VIDEOS . ' videos por invitado.', 403);
-            }
         }
 
         // Confirmar existencia y tamaño real en Cloudflare R2
@@ -419,14 +384,6 @@ class MediaController extends Controller {
         $mediaType = str_starts_with($detectedMime, 'video/') ? 'video' : 'image';
 
         $uploaderId = $guest ? (int) $guest['id'] : 0;
-        if ($guest && !$admin) {
-            if (Guest::getItemCount($uploaderId) >= Guest::MAX_ITEMS) {
-                Response::error('Has alcanzado el límite de ' . Guest::MAX_ITEMS . ' recuerdos multimedia.', 403);
-            }
-            if ($mediaType === 'video' && Guest::getVideoCount($uploaderId) >= Guest::MAX_VIDEOS) {
-                Response::error('Has alcanzado el máximo de ' . Guest::MAX_VIDEOS . ' videos por invitado.', 403);
-            }
-        }
 
         $uploadDir = dirname(__DIR__, 2) . '/public/uploads';
         if (!is_dir($uploadDir)) {

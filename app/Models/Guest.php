@@ -11,8 +11,8 @@ use App\Config\Database;
 use PDO;
 
 class Guest {
-    public const MAX_ITEMS = 24;
-    public const MAX_VIDEOS = 4;
+    public const MAX_ITEMS = null;
+    public const MAX_VIDEOS = null;
 
     public static function findByToken(string $token): ?array {
         $pdo = Database::getConnection();

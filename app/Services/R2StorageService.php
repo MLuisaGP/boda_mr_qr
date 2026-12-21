@@ -219,7 +219,7 @@ class R2StorageService {
         }
         $client = self::$originalHttpClient ??= HttpClient::create();
         $response = $client->request('GET', $url, [
-            'timeout' => 20, 'max_duration' => 90, 'max_redirects' => 0,
+            'timeout' => 20, 'max_duration' => 180, 'max_redirects' => 0,
             'headers' => ['Accept-Encoding' => 'identity'],
         ]);
         $stream = null;
