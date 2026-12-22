@@ -16,14 +16,10 @@
   const GALLERY_PAGE_SIZE = 24; // Recuerdos por página en /galeria
   const MY_UPLOADS_PAGE_SIZE = 48; // Recuerdos por página en Mis Recuerdos Publicados (/camara)
   const SIGNATURE_FONTS = ['ballet', 'lavishly_yours', 'tangerine', 'annie_use_your_telescope', 'indie_flower', 'oooh_baby', 'italianno'];
-  const UPLOAD_DEADLINE_FALLBACK = '2026-12-21T23:59:59-06:00';
-  const UPLOAD_CLOSED_MSG = 'El periodo para subir fotos y videos cerró el 21 de diciembre de 2026. ¡Gracias por compartir tus recuerdos!';
+  const UPLOAD_CLOSED_MSG = 'Las subidas están temporalmente deshabilitadas.';
   const STANDBY_DB_NAME = 'boda_mr_standby_db';
   const STANDBY_DB_VERSION = 1;
   const STANDBY_COOKIE_NAME = 'mr_standby_sid';
-
-  let serverUploadsClosed = Boolean(document.body && document.body.dataset.uploadsClosed === '1');
-  let uploadDeadlineMs = Date.parse((document.body && document.body.dataset.uploadDeadline) || UPLOAD_DEADLINE_FALLBACK);
 
   let currentGuest = null;
   let currentFilter = 'all';
@@ -1043,48 +1039,15 @@
   // 6. SESIÓN, FECHA LÍMITE DE SUBIDA Y CUPO DEL INVITADO
   // =====================================================================
   function isUploadClosed() {
-    if (serverUploadsClosed) return true;
-    if (Number.isFinite(uploadDeadlineMs) && Date.now() > uploadDeadlineMs) {
-      return true;
-    }
     return false;
   }
 
   function applyUploadClosedUI() {
-    const closed = isUploadClosed();
-    if (!closed) return;
-
-    document.body.classList.add('is-uploads-closed');
-    if (uploadClosedBanner) uploadClosedBanner.style.display = 'flex';
-    if (cameraOptionsGrid) cameraOptionsGrid.style.display = 'none';
-    if (standbySection) standbySection.style.display = 'none';
-    if (btnLivePhotoCamera) btnLivePhotoCamera.disabled = true;
-    if (btnLiveVideoCamera) btnLiveVideoCamera.disabled = true;
-    if (btnUploadFromDevice) btnUploadFromDevice.disabled = true;
-    if (btnPublishStandby) btnPublishStandby.disabled = true;
-
-    document.querySelectorAll('[data-upload-cta="1"]').forEach((el) => {
-      el.style.display = 'none';
-    });
-
-    if (liveCameraModal && liveCameraModal.classList.contains('is-open')) {
-      closeLiveCamera();
-    }
-    if (captureReviewModal && captureReviewModal.classList.contains('is-open')) {
-      closeCaptureReview({ silent: true });
-    }
+    return;
   }
 
-  function syncUploadDeadlineFromApi(data) {
-    if (!data || typeof data !== 'object') return;
-    if (typeof data.upload_deadline === 'string' && data.upload_deadline) {
-      const parsed = Date.parse(data.upload_deadline);
-      if (Number.isFinite(parsed)) uploadDeadlineMs = parsed;
-    }
-    if (data.uploads_closed === true) {
-      serverUploadsClosed = true;
-    }
-    applyUploadClosedUI();
+  function syncUploadDeadlineFromApi() {
+    return;
   }
 
   function getUploadedCount() {

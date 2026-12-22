@@ -113,14 +113,10 @@ class MediaController extends Controller {
     }
 
     /**
-     * Paso 1: Valida fecha límite, cupo, formato, tamaño y duración y entrega Presigned PUT URLs para R2.
+     * Paso 1: Valida cupo, formato, tamaño y duración y entrega Presigned PUT URLs para R2.
      */
     public function presign(): void {
         AuthHelper::startSession();
-
-        if (Media::isUploadClosed()) {
-            Response::error(Media::UPLOAD_CLOSED_MESSAGE, 403, Media::getUploadDeadlineInfo());
-        }
 
         $guest = AuthHelper::getGuest();
         $admin = AuthHelper::getAdminUser();
@@ -272,11 +268,6 @@ class MediaController extends Controller {
             R2StorageService::deleteObject($thumbKey);
         };
 
-        if (Media::isUploadClosed()) {
-            $cleanupR2();
-            Response::error(Media::UPLOAD_CLOSED_MESSAGE, 403, Media::getUploadDeadlineInfo());
-        }
-
         // Confirmar existencia y tamaño real en Cloudflare R2
         $mainHead = R2StorageService::headObject($mainKey);
         $thumbHead = R2StorageService::headObject($thumbKey);
@@ -344,10 +335,6 @@ class MediaController extends Controller {
      * Endpoint legacy mantenido solo como respaldo si R2 no estuviera activo.
      */
     public function store(): void {
-        if (Media::isUploadClosed()) {
-            Response::error(Media::UPLOAD_CLOSED_MESSAGE, 403, Media::getUploadDeadlineInfo());
-        }
-
         if (R2StorageService::isConfigured()) {
             Response::error('Usa el flujo optimizado de subida directa a Cloudflare R2 (/api/media/presign). Recarga la página.', 426);
         }

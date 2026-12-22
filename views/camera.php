@@ -5,8 +5,8 @@ $themeColor = '#FAF8F5';
 $activePage = 'camera';
 $navTransparent = false;
 $uploadsClosed = !empty($uploadsClosed);
-$uploadDeadlineIso = (string) ($uploadDeadlineIso ?? '2026-12-21T23:59:59-06:00');
-$uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 2026');
+$uploadDeadlineIso = (string) ($uploadDeadlineIso ?? '');
+$uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '');
 ?>
 <!DOCTYPE html>
 <html lang="es-MX">
@@ -28,7 +28,7 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
         <span class="section-tag">Álbum en Vivo</span>
         <h1 class="camera-hub-title">Comparte tus Momentos</h1>
         <p class="camera-hub-desc">
-          Toma todas las fotos y videos que quieras, elige tus favoritos y publícalos al instante, o sube directo desde tu galería. Disponible hasta el <?= htmlspecialchars($uploadDeadlineLabel, ENT_QUOTES, 'UTF-8') ?>.
+          Toma todas las fotos y videos que quieras, elige tus favoritos y publícalos al instante, o sube directo desde tu galería.
         </p>
 
       </header>
@@ -352,6 +352,6 @@ $uploadDeadlineLabel = (string) ($uploadDeadlineLabel ?? '21 de diciembre de 202
 
   <script src="/assets/js/vendor/browser-image-compression.js?v=2.0.2"></script>
   <script src="/assets/js/media-download.js?v=1"></script>
-  <script src="/assets/js/app.js?v=60"></script>
+  <script src="/assets/js/app.js?v=61"></script>
 </body>
 </html>

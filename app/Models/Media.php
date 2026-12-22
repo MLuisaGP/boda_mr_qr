@@ -45,17 +45,14 @@ class Media {
     }
 
     public static function isUploadClosed(?DateTimeImmutable $now = null): bool {
-        $tz = self::getUploadTimezone();
-        $current = $now ?? new DateTimeImmutable('now', $tz);
-        return $current > self::getUploadDeadline();
+        return false;
     }
 
     public static function getUploadDeadlineInfo(): array {
-        $deadline = self::getUploadDeadline();
         return [
-            'uploads_closed' => self::isUploadClosed(),
-            'upload_deadline' => $deadline->format(DATE_ATOM),
-            'upload_deadline_label' => '21 de diciembre de 2026',
+            'uploads_closed' => false,
+            'upload_deadline' => null,
+            'upload_deadline_label' => '',
         ];
     }
 

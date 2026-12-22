@@ -3,7 +3,7 @@
  * Caché inteligente de interfaz para experiencia tipo app nativa.
  * Nunca intercepta peticiones dinámicas de /api/* ni /uploads/*.
  */
-const CACHE_NAME = 'boda-mr-pwa-v33';
+const CACHE_NAME = 'boda-mr-pwa-v34';
 const SHELL_ASSETS = [
   '/manifest.json',
   '/assets/img/pwa-icon-192.png'
